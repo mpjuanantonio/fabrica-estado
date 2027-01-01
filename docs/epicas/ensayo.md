@@ -1,6 +1,6 @@
 # Épica: ensayo
 
-Rama: `epica/ensayo` · Estado: plan aprobado
+Rama: `epica/ensayo` · Estado: en curso
 
 Sirve para probar el tablero. La redacta el agente y la aprueba la persona; por eso se salta el ejercicio de
 diseño. El código se aprovechará en la página de estado.
@@ -34,12 +34,15 @@ Dos funciones puras, cada una en su fichero de `src/` y con sus tests al lado:
 
 ## 4. Plan
 
-Aprobado por la persona el: 1 de enero de 2027
+Aprobado por la persona el: 1 de enero de 2027. Las tareas 3 a 5 se añadieron y aprobaron el mismo día.
 
 | N.º | Tarea | Depende de | Terminada cuando | Delicada |
 | --- | --- | --- | --- | --- |
 | 1 | `projectStatus`, con los pasos de `ensayo.feature` en `tests/aceptacion/pasos/ensayo.ts` | | Pasan los tres escenarios y hay un test del error `Falta la última versión` con `latest` vacío | No |
 | 2 | `statusSummary` | 1 | Con dos proyectos al día y uno atrasado devuelve `Al día: 2 · Atrasados: 1 · Sin desplegar: 0`, y sin proyectos, los tres a 0 | No |
+| 3 | `allUpToDate(projects)` en `src/all-up-to-date.ts` | 1 | Devuelve `true` si todos están al día y `false` si alguno no lo está; sin proyectos, `true` | No |
+| 4 | Subir el ancho de línea a 120 en `.prettierrc.json` | 3 | `npm run lint` pasa con el nuevo ancho | Sí: configuración de las puertas |
+| 5 | `outdatedCount(projects)` en `src/outdated-count.ts` | 1 | Con dos atrasados y uno al día devuelve 2; sin proyectos, 0 | No |
 
 ## 5. Cierre
 
